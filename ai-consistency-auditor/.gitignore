@@ -62,3 +62,18 @@ Thumbs.db
 # Build outputs
 dist/
 build/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+
+# Node
+node_modules/
+dist/
+
+# Editor
+.vscode/
