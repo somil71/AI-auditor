@@ -1,0 +1,44 @@
+{
+  "test_name": "Employee Data Baseline",
+  "test_date": "2024-01-15",
+  "employees": [
+    {
+      "id": "EMP001",
+      "name": "Alice Johnson",
+      "email": "alice.johnson@company.com",
+      "department": "Engineering",
+      "salary": 85000,
+      "hire_date": "2020-03-15",
+      "status": "active",
+      "performance_score": 4.5,
+      "manager_id": "MGR001"
+    },
+    {
+      "id": "EMP002",
+      "name": "Bob Smith",
+      "email": "bob.smith@company.com",
+      "department": "Marketing",
+      "salary": 75000,
+      "hire_date": "2021-06-01",
+      "status": "active",
+      "performance_score": 4.2,
+      "manager_id": "MGR002"
+    },
+    {
+      "id": "EMP003",
+      "name": "Carol White",
+      "email": "carol.white@company.com",
+      "department": "Sales",
+      "salary": 90000,
+      "hire_date": "2019-11-20",
+      "status": "active",
+      "performance_score": 4.8,
+      "manager_id": "MGR003"
+    }
+  ],
+  "metadata": {
+    "total_employees": 3,
+    "version": "1.0",
+    "last_updated": "2024-01-15T10:00:00Z"
+  }
+}

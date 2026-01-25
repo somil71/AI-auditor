@@ -1,0 +1,32 @@
+{
+  "test_id": "baseline_001",
+  "timestamp": "2024-01-20T10:00:00Z",
+  "model_version": "v1.0",
+  "consistency_metrics": {
+    "pitch_consistency": {
+      "status": "pass",
+      "variance": 8.5,
+      "score": 92,
+      "mean": 150.2,
+      "std_dev": 2.1
+    },
+    "speed_consistency": {
+      "status": "pass",
+      "variance": 5.2,
+      "avg_wpm": 145,
+      "score": 88
+    },
+    "pronunciation": {
+      "status": "pass",
+      "accuracy": 95.5,
+      "error_rate": 4.5
+    },
+    "rhythm": {
+      "status": "pass",
+      "regularity_score": 90,
+      "tempo_variance": 3.2
+    }
+  },
+  "overall_score": 91.5,
+  "recommendation": "Excellent performance - no issues detected"
+}

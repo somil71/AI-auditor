@@ -1,0 +1,11 @@
+{
+  "employee_id": "EMP001",
+  "name": "John Doe",
+  "email": "john.doe@company.com",
+  "department": "Engineering",
+  "salary": 75000,
+  "hire_date": "2022-01-15",
+  "status": "active",
+  "manager": "Jane Smith",
+  "projects": ["Project A", "Project B"]
+}

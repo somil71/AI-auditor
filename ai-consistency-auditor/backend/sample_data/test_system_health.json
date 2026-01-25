@@ -1,0 +1,32 @@
+{
+  "system_name": "Production API",
+  "timestamp": "2024-01-25T10:00:00Z",
+  "health_metrics": {
+    "api_response_time": 145,
+    "database_connections": 50,
+    "memory_usage_mb": 2048,
+    "cpu_usage_percent": 45,
+    "error_rate": 0.02
+  },
+  "services": [
+    {
+      "name": "auth-service",
+      "status": "healthy",
+      "uptime_seconds": 86400,
+      "requests_per_second": 150
+    },
+    {
+      "name": "payment-service",
+      "status": "healthy",
+      "uptime_seconds": 86400,
+      "requests_per_second": 80
+    },
+    {
+      "name": "notification-service",
+      "status": "healthy",
+      "uptime_seconds": 86400,
+      "requests_per_second": 200
+    }
+  ],
+  "alerts": []
+}

@@ -1,0 +1,37 @@
+{
+  "test_name": "Product Inventory With Issues",
+  "warehouse": "WH-CENTRAL",
+  "products": [
+    {
+      "sku": "PROD-001",
+      "name": "Laptop Pro 15",
+      "category": "Electronics",
+      "quantity": 140,
+      "price": 1299.99,
+      "status": "in_stock",
+      "supplier": "TechCorp"
+    },
+    {
+      "sku": "PROD-002",
+      "name": "Wireless Mouse",
+      "category": "",
+      "quantity": 480,
+      "price": 29.99,
+      "status": "in_stock",
+      "supplier": "AccessoriesPlus"
+    },
+    {
+      "sku": "PROD-003",
+      "name": "USB-C Cable",
+      "category": "Accessories",
+      "quantity": 950,
+      "price": 12.99,
+      "status": "in_stock",
+      "supplier": ""
+    }
+  ],
+  "summary": {
+    "total_products": 3,
+    "total_value": 208397.00
+  }
+}

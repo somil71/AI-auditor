@@ -1,0 +1,32 @@
+{
+  "test_id": "current_002",
+  "timestamp": "2024-01-25T10:00:00Z",
+  "model_version": "v1.0",
+  "consistency_metrics": {
+    "pitch_consistency": {
+      "status": "fail",
+      "variance": 18.5,
+      "score": 65,
+      "mean": 150.2,
+      "std_dev": 4.8
+    },
+    "speed_consistency": {
+      "status": "pass",
+      "variance": 8.2,
+      "avg_wpm": 142,
+      "score": 85
+    },
+    "pronunciation": {
+      "status": "fail",
+      "accuracy": 82.3,
+      "error_rate": 17.7
+    },
+    "rhythm": {
+      "status": "pass",
+      "regularity_score": 88,
+      "tempo_variance": 4.1
+    }
+  },
+  "overall_score": 75.2,
+  "recommendation": "Performance degradation detected - review required"
+}
