@@ -1,23 +1,39 @@
-# Dependencies
-node_modules/
+# ===== Python =====
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
 
-# Environment variables
+# ===== Node.js =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json.lock
+.pnpm-debug.log*
+
+# ===== Environment Variables =====
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+*.env
 
-# Logs
-logs
+# ===== Logs =====
+logs/
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+*.log.*
 
 # Runtime data
 pids
@@ -63,17 +79,22 @@ Thumbs.db
 dist/
 build/
 
-# Python
-venv/
-__pycache__/
-*.pyc
-
-# Environment
-.env
-
-# Node
-node_modules/
-dist/
-
-# Editor
+# ===== IDE & Editors =====
 .vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# ===== OS =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
