@@ -2,13 +2,16 @@ from typing import List
 from app.models.rule import Rule
 from app.core.database import database
 
+# Shared in-memory store (used when MongoDB is not available)
+_in_memory_rules = []
+
 class RuleRepository:
     def __init__(self):
         if database.db:
             self.collection = database.db["rules"]
             self.use_mongo = True
         else:
-            self.rules = []
+            self.rules = _in_memory_rules  # Use shared store
             self.use_mongo = False
 
     async def save(self, rule: Rule):

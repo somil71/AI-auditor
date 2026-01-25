@@ -3,18 +3,28 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 from contextlib import asynccontextmanager
+import logging
 
 from app.api.api_router import api_router
 from app.core.config import settings
 from app.core.database import database
+from app.core.logging_config import setup_logging
+
+# Initialize logging
+setup_logging()
+logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup
+    logger.info("Application starting up...")
     await database.connect_db()
+    logger.info("Application startup complete")
     yield
     # Shutdown
+    logger.info("Application shutting down...")
     await database.close_db()
+    logger.info("Application shutdown complete")
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -48,6 +58,8 @@ async def validation_exception_handler(request: Request, exc: ValidationError):
 
 @app.exception_handler(Exception)
 async def general_exception_handler(request: Request, exc: Exception):
+    # Log the full exception with stack trace
+    logger.exception(f"Unhandled exception on {request.method} {request.url.path}")
     return JSONResponse(
         status_code=500,
         content={"detail": "Internal server error", "error": True}

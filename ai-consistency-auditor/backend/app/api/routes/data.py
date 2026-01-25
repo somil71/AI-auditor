@@ -15,13 +15,36 @@ async def upload_data(file: UploadFile = File(...)):
     """
     Upload JSON data file and store it as a data state
     """
+    # File size limit: 10MB
+    MAX_FILE_SIZE = 10 * 1024 * 1024
+    
     try:
-        # Read file content
-        content = await file.read()
+        # Read file content with size limit
+        content = await file.read(MAX_FILE_SIZE + 1)
+        
+        if len(content) > MAX_FILE_SIZE:
+            raise HTTPException(
+                status_code=413,
+                detail=f"File too large. Maximum size is {MAX_FILE_SIZE / 1024 / 1024}MB"
+            )
+        
+        # Validate file extension
+        if not file.filename.endswith('.json'):
+            raise HTTPException(
+                status_code=400,
+                detail="Only JSON files are accepted"
+            )
+        
         data_text = content.decode('utf-8')
 
-        # Parse JSON
+        # Parse and validate JSON
         data = json.loads(data_text)
+        
+        if not isinstance(data, dict):
+            raise HTTPException(
+                status_code=400,
+                detail="JSON must be an object, not an array or primitive"
+            )
 
         # Create data state
         data_id = str(uuid.uuid4())
@@ -34,7 +57,7 @@ async def upload_data(file: UploadFile = File(...)):
         }
 
         # Save to repository
-        data_repo.save(data_id, data_state)
+        await data_repo.save(data_id, data_state)
 
         return {
             "data_id": data_id,

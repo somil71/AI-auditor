@@ -154,15 +154,15 @@ const Dashboard = () => {
           <div className="mt-6">
             <h3 className="font-medium mb-2 text-white">Quick Actions</h3>
             <div className="space-y-2">
-              <a href="/upload" className="block w-full text-center bg-gray-700 hover:bg-gray-600 text-gray-200 py-2 px-4 rounded border border-gray-600">
+              <Link to="/upload" className="block w-full text-center bg-gray-700 hover:bg-gray-600 text-gray-200 py-2 px-4 rounded border border-gray-600">
                 Upload New Data
-              </a>
-              <a href="/rules" className="block w-full text-center bg-gray-700 hover:bg-gray-600 text-gray-200 py-2 px-4 rounded border border-gray-600">
+              </Link>
+              <Link to="/rules" className="block w-full text-center bg-gray-700 hover:bg-gray-600 text-gray-200 py-2 px-4 rounded border border-gray-600">
                 Define Rules
-              </a>
-              <a href="/history" className="block w-full text-center bg-gray-700 hover:bg-gray-600 text-gray-200 py-2 px-4 rounded border border-gray-600">
+              </Link>
+              <Link to="/history" className="block w-full text-center bg-gray-700 hover:bg-gray-600 text-gray-200 py-2 px-4 rounded border border-gray-600">
                 View Audit History
-              </a>
+              </Link>
             </div>
           </div>
         </div>

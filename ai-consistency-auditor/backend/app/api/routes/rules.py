@@ -14,9 +14,9 @@ async def create_rule(rule_data: RuleSchema):
     Create a new rule
     """
     try:
-        # Generate rule ID (simple increment for demo)
-        rules = await rule_repo.get_all()
-        rule_id = len(rules) + 1
+        # Generate rule ID using UUID to avoid race conditions
+        import uuid
+        rule_id = str(uuid.uuid4())
 
         # For demo purposes, parse the rule name to extract field and type
         # Expected format: "field_name RULE_TYPE"

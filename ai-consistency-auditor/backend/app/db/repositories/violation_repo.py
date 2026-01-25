@@ -2,13 +2,16 @@ from typing import List
 from app.models.violation import Violation
 from app.core.database import database
 
+# Shared in-memory store (used when MongoDB is not available)
+_in_memory_violations = []
+
 class ViolationRepository:
     def __init__(self):
         if database.db:
             self.collection = database.db["violations"]
             self.use_mongo = True
         else:
-            self.violations = []
+            self.violations = _in_memory_violations  # Use shared store
             self.use_mongo = False
 
     async def save(self, violation: Violation):

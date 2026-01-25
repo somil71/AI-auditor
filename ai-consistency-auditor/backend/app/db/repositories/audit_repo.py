@@ -2,13 +2,16 @@ from typing import List
 from app.models.audit_log import AuditLog
 from app.core.database import database
 
+# Shared in-memory store (used when MongoDB is not available)
+_in_memory_audits = []
+
 class AuditRepository:
     def __init__(self):
         if database.db:
             self.collection = database.db["audits"]
             self.use_mongo = True
         else:
-            self.audits = []
+            self.audits = _in_memory_audits  # Use shared store
             self.use_mongo = False
 
     async def save(self, audit: AuditLog):

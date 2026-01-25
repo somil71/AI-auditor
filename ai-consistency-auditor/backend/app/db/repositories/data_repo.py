@@ -1,13 +1,16 @@
 from typing import List, Dict, Any
 from app.core.database import database
 
+# Shared in-memory data store (used when MongoDB is not available)
+_in_memory_data_store = {}
+
 class DataRepository:
     def __init__(self):
         if database.db:
             self.collection = database.db["data_states"]
             self.use_mongo = True
         else:
-            self.data_store = {}
+            self.data_store = _in_memory_data_store  # Use shared store
             self.use_mongo = False
 
     async def save(self, data_id: str, data: Dict[str, Any]):
